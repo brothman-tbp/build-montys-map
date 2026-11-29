@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5ef">
+  <meta name="description" content="Move a tiny sensor. Discover a mug. Build an object-centered map, one observation at a time. An interactive introduction to Monty.">
+  <title>Build Monty's Map · A sensorimotor field guide</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23273e34'/%3E%3Cpath d='M10 28V12l10 10 10-10v16' fill='none' stroke='%23e3edce' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#explorer">Skip to the experiment</a>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Monty field guide home">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M8 27V9l10 11L28 9v18"/><circle cx="8" cy="9" r="2.5"/><circle cx="28" cy="9" r="2.5"/><circle cx="18" cy="20" r="2.5"/></svg>
+        <span>MONTY <span class="brand-light">/ FIELD GUIDE</span></span>
+      </a>
+      <nav aria-label="Page navigation"><a href="#the-idea">The idea <span aria-hidden="true">↗</span></a><span class="lesson-tag">EXPERIMENT 02</span></nav>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div class="eyebrow"><span class="tiny-dot"></span> LEARNING THROUGH MOVEMENT</div>
+        <div class="intro-row">
+          <div><h1 id="page-title">Build Monty’s <em>map.</em></h1><p>Not just <strong>what</strong> is there. <strong>Where</strong> it is, too.<br>Explore a mug, one small sensation at a time.</p></div>
+          <div class="intro-note"><span class="note-mark" aria-hidden="true">↳</span><p>A little movement.<br>A new observation.<br>A model taking shape.</p><span class="duration">~ 2 MIN · INTERACTIVE</span></div>
+        </div>
+      </section>
+
+      <section id="explorer" class="experiment" aria-label="Build a map by exploring the mug">
+        <div class="experiment-toolbar">
+          <div class="step-label"><span id="step-number">01</span><strong id="step-title">Explore the object</strong></div>
+          <div class="progress-wrap"><span id="progress-text">0 / 12 places explored</span><div class="progress-track" role="progressbar" aria-label="Places explored" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><span id="progress-fill"></span></div></div>
+          <button id="reset" class="text-button" type="button"><span aria-hidden="true">↺</span> Start over</button>
+        </div>
+
+        <div class="workspace">
+          <section class="object-panel" aria-labelledby="object-heading">
+            <div class="panel-heading"><div><div class="eyebrow">01 / THE OUTSIDE WORLD</div><h2 id="object-heading">A mug. A tiny sensor. You.</h2></div><span class="live-tag"><span></span> EXPLORE</span></div>
+            <p class="panel-instruction" id="scene-instruction">Drag the sensor onto the rings. Or tap a ring to visit it.</p>
+            <div class="object-stage">
+              <div class="pose-controls"><button id="rotate" type="button" aria-label="Turn the mug"><span aria-hidden="true">↻</span> Turn</button><button id="move" type="button" aria-label="Move the mug"><span aria-hidden="true">↔</span> Move</button><output id="pose-status" aria-live="polite">0° · original position</output></div>
+              <svg id="object-svg" viewBox="0 0 500 390" role="group" aria-label="Mug with twelve places to explore. Tab to a place and press Enter, or drag the sensor." aria-describedby="scene-instruction">
+                <defs>
+                  <linearGradient id="ceramic" x1="0" y1="0" x2="1" y2=".25"><stop stop-color="#9eaf91"/><stop offset=".28" stop-color="#dce3c7"/><stop offset=".6" stop-color="#c4d1ac"/><stop offset="1" stop-color="#829775"/></linearGradient>
+                  <linearGradient id="handle-glaze" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#81936f"/><stop offset=".7" stop-color="#b9cba5"/><stop offset="1" stop-color="#a4b990"/></linearGradient>
+                  <linearGradient id="inside" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#53674e"/><stop offset="1" stop-color="#a0b28d"/></linearGradient>
+                  <radialGradient id="ground-shadow"><stop stop-color="#253e2d" stop-opacity=".18"/><stop offset="1" stop-color="#253e2d" stop-opacity="0"/></radialGradient>
+                  <pattern id="clay-speckles" width="21" height="23" patternUnits="userSpaceOnUse"><circle cx="3" cy="7" r=".7" fill="#34452e" opacity=".19"/><circle cx="17" cy="19" r=".6" fill="#f7f7de" opacity=".5"/></pattern>
+                  <clipPath id="body-clip"><path d="M170 90 L182 275 Q184 318 250 320 Q316 318 318 275 L330 90Z"/></clipPath>
+                  <g id="mug-art">
+                    <path d="M324 132 C414 105 425 230 324 231" fill="none" stroke="#72876b" stroke-width="30"/>
+                    <path d="M325 128 C411 104 420 225 325 227" fill="none" stroke="url(#handle-glaze)" stroke-width="24"/>
+                    <path d="M170 90 L182 275 Q184 318 250 320 Q316 318 318 275 L330 90Z" fill="url(#ceramic)" stroke="#849779" stroke-width="1"/>
+                    <rect x="170" y="90" width="160" height="235" fill="url(#clay-speckles)" clip-path="url(#body-clip)"/>
+                    <path d="M192 128 L201 273 Q203 292 216 296" fill="none" stroke="#f4f4da" stroke-opacity=".3" stroke-width="7" stroke-linecap="round"/>
+                    <ellipse cx="250" cy="90" rx="80" ry="27" fill="#e1e7ca" stroke="#8c9f7e" stroke-width="1"/>
+                    <ellipse cx="250" cy="88" rx="69" ry="20" fill="url(#inside)"/>
+                    <path d="M182 90 Q250 123 318 90" fill="none" stroke="#f0f0d9" stroke-width="3" opacity=".7"/>
+                  </g>
+                </defs>
+                <ellipse cx="265" cy="337" rx="157" ry="23" fill="url(#ground-shadow)"/>
+                <g id="world-transform">
+                  <use href="#mug-art"/>
+                  <g id="object-frame" class="object-frame" aria-hidden="true"><path d="M250 200V48 M250 200H421"/><path d="m245 55 5-7 5 7 M414 195l7 5-7 5"/><circle cx="250" cy="200" r="3"/><text x="257" y="51">y</text><text x="426" y="205">x</text><text x="257" y="216">(0, 0)</text></g>
+                  <path id="sensor-trail" d=""/>
+                  <g id="visit-targets"></g>
+                  <g id="sensor" transform="translate(102 255)" aria-hidden="true"><circle class="sensor-aura" r="28"/><circle class="sensor-ring" r="19"/><circle class="sensor-core" r="7"/><path d="M0-25v9 M0 16v9 M-25 0h9 M16 0h9"/></g>
+                </g>
+                <g id="drag-hint" aria-hidden="true"><path d="M69 289q-8 20 20 22"/><text x="83" y="334">start here</text></g>
+              </svg>
+              <div class="stage-caption"><span class="caption-dot"></span><span>The whole mug is visible to you. The sensor gets a patch.</span></div>
+            </div>
+            <div class="object-controls"><button id="next-place" class="primary-button" type="button">Explore next place <span aria-hidden="true">→</span></button><label class="switch-label"><input type="checkbox" id="show-frame"><span class="switch" aria-hidden="true"></span> Object frame</label></div>
+          </section>
+
+          <section class="map-panel" aria-labelledby="map-heading">
+            <div class="panel-heading"><div><div class="eyebrow">02 / MONTY’S GROWING MODEL</div><h2 id="map-heading">A little more of the story.</h2></div><span class="map-counter" id="map-counter">00</span></div>
+            <div class="map-tabs" role="group" aria-label="Compare a map with a feature list"><button id="spatial-tab" class="active" aria-pressed="true" type="button">Features + places</button><button id="list-tab" aria-pressed="false" type="button">Just features</button></div>
+            <div class="map-stage">
+              <svg id="map-svg" viewBox="0 0 500 390" role="img" aria-label="An empty object-centered map. Explore the mug to add observations.">
+                <defs><pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><circle cx="0" cy="0" r="1" fill="#a5b59c" opacity=".22"/></pattern><marker id="normal-arrow" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5 0 5" fill="none" stroke="context-stroke"/></marker></defs>
+                <rect x="25" y="20" width="450" height="345" fill="url(#grid)"/>
+                <g class="map-axes"><path d="M55 200H447 M250 348V39"/><path d="m440 196 7 4-7 4 M246 46l4-7 4 7"/><circle cx="250" cy="200" r="3"/><text x="450" y="204">x</text><text x="257" y="44">y</text><text x="258" y="217">0</text></g>
+                <g id="map-links"></g><g id="map-points"></g><g id="map-labels"></g>
+              </svg>
+              <div id="empty-map" class="empty-map"><span class="empty-symbol" aria-hidden="true">+</span><strong>A world waiting to be mapped.</strong><span>Touch a place on the mug.<br>Its first feature will appear here.</span></div>
+              <div id="feature-list" class="feature-list" hidden><div class="eyebrow">THE SAME OBSERVATIONS, WITHOUT LOCATIONS</div><div id="feature-items"></div><p id="feature-list-note">A list tells you <em>what</em> you found.<br>A map tells you how it fits together.</p></div>
+              <div id="map-legend" class="map-legend"><span><i class="rim"></i> Rim</span><span><i class="surface"></i> Surface</span><span><i class="handle"></i> Handle</span><span><i class="base"></i> Base</span></div>
+            </div>
+            <div class="map-footer"><span class="frame-icon" aria-hidden="true">⌖</span><p id="map-note">Locations belong to the object.<br><span>Short arrows show local surface direction.</span></p></div>
+          </section>
+        </div>
+
+        <div class="observation-strip" aria-label="Latest sensor observation">
+          <div class="patch-cell"><div class="patch-view"><svg id="patch-svg" viewBox="-24 -24 48 48" role="img" aria-label="Local sensor view. No contact yet."><use id="patch-mug" href="#mug-art" transform="translate(-102 -255)"/></svg><span class="patch-crosshair" aria-hidden="true"></span></div><div><span class="eyebrow">SENSOR PATCH</span><strong id="patch-status">Ready to explore</strong></div></div>
+          <div class="observation-cell"><span class="eyebrow">FEATURE</span><strong id="feature-value">What will you find?</strong></div><span class="equation-sign" aria-hidden="true">+</span>
+          <div class="observation-cell"><span class="eyebrow">OBJECT LOCATION</span><strong id="location-value">A place on the mug</strong><span id="coordinate-value">x — &nbsp; y —</span></div><span class="equation-sign" aria-hidden="true">=</span>
+          <div class="knowledge-cell"><span class="eyebrow">A PIECE OF KNOWLEDGE</span><strong id="knowledge-value">A feature, anchored in space.</strong></div>
+        </div>
+        <p id="announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true">The map is empty. Explore a place on the mug to begin.</p>
+      </section>
+
+      <section class="turn-experiment" aria-labelledby="turn-title">
+        <div class="turn-copy"><span class="section-number">02</span><div><div class="eyebrow">PUT THE REFERENCE FRAME TO THE TEST</div><h2 id="turn-title">New pose. Same places.</h2><p id="turn-explanation">Turn or move the mug. Its features still belong in the same places on its map.</p></div></div>
+        <button id="test-pose" class="outline-button" type="button">Try a new pose <span aria-hidden="true">↗</span></button>
+      </section>
+
+      <section id="completion" class="completion" hidden aria-labelledby="completion-title"><div class="completion-icon" aria-hidden="true">✓</div><div><div class="eyebrow">12 PLACES. ONE CONNECTED IDEA.</div><h2 id="completion-title">You built a model by exploring.</h2><p>You didn’t hand Monty a picture of a mug. You connected small observations to places.<br>Now turn the mug and watch what stays the same.</p></div><button class="outline-button" id="completion-turn" type="button">Try a new pose <span aria-hidden="true">↗</span></button></section>
+
+      <section class="lesson" id="the-idea" aria-labelledby="lesson-title">
+        <div class="lesson-heading"><div class="eyebrow">THE IDEA TO TAKE WITH YOU</div><h2 id="lesson-title">“A handle” is a feature.<br>“A handle <em>here</em>” is a model taking shape.</h2></div>
+        <div class="lesson-copy"><p>As Monty moves, it relates new sensory observations to locations and orientations in an <strong>object-centered reference frame</strong> — a coordinate system tied to the object.</p><p>The result is a structured model: features with spatial relationships, rather than a collection of disconnected sensations.</p><a href="https://thousandbrains.org/thousand-brain-systems-sensorimotor-intelligence-for-rapid-robust-learning-and-inference-a-plain-language-explainer/" target="_blank" rel="noopener noreferrer">Go deeper with the Thousand Brains Project <span aria-hidden="true">↗</span></a></div>
+      </section>
+
+      <details class="model-note"><summary>About this teaching model <span>SIMPLIFIED, INTERACTIVE ILLUSTRATION</span></summary><div><p>This is a scripted 2D illustration, not the Monty software. The sensor records twelve predefined local observations. The full mug is a guide for you; the model receives only the visited feature, location, and a simplified surface direction.</p><p>We supply a fixed reference frame and transform screen positions back into it. Real Monty works with 3D locations and poses; learning and inferring those relationships is more involved. The coordinates here use arbitrary units, and each short arrow is only a 2D sketch of local orientation. A curved patch of rim does not by itself reveal an entire circular rim.</p><p>Lines in the map help you see the arrangement of sampled points. Twelve visits are the end of this exercise, not a claim that Monty needs exactly twelve observations or has learned every surface of a mug.</p></div></details>
+    </main>
+    <footer><span>MONTY / FIELD GUIDE</span><span>Small observations. Spatial understanding.</span><a href="https://docs.thousandbrains.org/" target="_blank" rel="noopener noreferrer">Explore the real Monty ↗</a></footer>
+  </div>
+</body>
+</html>
